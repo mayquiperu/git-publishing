@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Publicador de plugins · GitHub</title>
+	<style>
+		:root{--navy:#14315c;--navy2:#0e2444;--orange:#f4761f;--orange2:#dd6412;--bg:#f4f6f9;--border:#e3e8ef;--muted:#6b7280;--text:#1f2937}
+		*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+		.wrap{max-width:860px;margin:28px auto;padding:0 16px}.hero{background:linear-gradient(120deg,var(--navy2),#123f63);color:#fff;border-radius:14px;padding:24px 28px;margin-bottom:18px;box-shadow:0 8px 24px rgba(11,39,68,.16)}
+		.hero h1{margin:0 0 6px;font-size:26px}.hero p{margin:0;color:#c6d8e8}.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:16px}
+		label{display:block;font-weight:700;color:var(--navy);font-size:13px;margin:0 0 6px}input[type=text],input[type=password],textarea{width:100%;padding:10px 12px;border:1px solid #cfd6e0;border-radius:7px;font:inherit;background:#fff}input:focus,textarea:focus{outline:2px solid rgba(244,118,31,.3);border-color:var(--orange)}
+		.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:14px}.hint{color:var(--muted);font-size:12px;margin-top:5px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;padding:11px 20px;background:var(--orange);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;margin-right:8px}.btn:hover{background:var(--orange2)}.btn-secondary{background:var(--navy)}.btn-secondary:hover{background:var(--navy2)}.btn-ghost{background:#fff;color:var(--navy);border:1px solid #cfd6e0}.btn-ghost:hover{background:#f1f4f9}
+		.alert{padding:12px 14px;border-radius:8px;margin-bottom:14px}.error{background:#fdecec;color:#9b1c1c;border:1px solid #f5c2c2}.success{background:#e8f7ee;color:#12703a;border:1px solid #b9e6ca}.steps{background:#eef3f9;border:1px solid #cdddf7;color:#14315c}.steps ol{margin:0;padding-left:20px}.check{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;font-weight:400}.token-line{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.token-line .field{flex:1;min-width:260px}table.rel{width:100%;border-collapse:collapse;font-size:14px}table.rel th,table.rel td{text-align:left;padding:8px 10px;border-bottom:1px solid #eef1f6}table.rel th{color:var(--navy);font-size:12px;text-transform:uppercase;letter-spacing:.4px}footer{color:var(--muted);font-size:12px;margin-top:18px;text-align:center}
+	</style>
+</head>
+<body>
+<div class="wrap">
+	<header class="hero">
+		<h1>Publicador de plugins</h1>
+		<p>Crea una release en GitHub y sube tu ZIP, sin comandos.</p>
+	</header>
+
+	
+	
+	
+	
+	<form method="post" enctype="multipart/form-data" class="card">
+		<div class="token-line">
+			<div class="field">
+				<label for="token">Token de GitHub</label>
+				<input type="password" id="token" name="token" autocomplete="off" placeholder="Hay un token guardado: déjalo vacío para usarlo">
+				<div class="hint">Permisos necesarios: <code>repo</code> y <code>workflow</code>. <a href="https://github.com/settings/tokens/new" target="_blank" rel="noopener">Crear token</a></div>
+									<div class="hint" style="color:#12703a;font-weight:700;">✓ Token guardado y activo. El campo queda vacío por seguridad, pero se usará automáticamente.</div>
+							</div>
+			<label class="check"><input type="checkbox" name="remember_token" value="1" checked> Guardar token en este PC</label>
+		</div>
+
+		<div class="grid">
+			<div class="field">
+				<label for="owner">Usuario u organización</label>
+				<input type="text" id="owner" name="owner" value="mayquiperu" required>
+			</div>
+			<div class="field">
+				<label for="repo">Repositorio</label>
+				<input type="text" id="repo" name="repo" list="repos" value="checkouthub" required>
+				<datalist id="repos">
+					<option value="orderhub"></option>
+					<option value="ge-buscador"></option>
+					<option value="searchhub"></option>
+					<option value="checkouthub"></option>
+					<option value="cookieshub"></option>
+				</datalist>
+				<div class="hint">Un repositorio por plugin. Ejemplos: <code>orderhub</code>, <code>ge-buscador</code>, <code>checkouthub</code>.</div>
+			</div>
+		</div>
+
+		<div class="field">
+			<label for="description">Descripción del repositorio (opcional)</label>
+			<input type="text" id="description" name="description" placeholder="Plugin OrderHub para WooCommerce">
+			<div class="hint">Se usa si pulsas <strong>Crear repositorio</strong>. <label class="check"><input type="checkbox" name="repo_public" value="1" checked> Repositorio público (necesario para el actualizador)</label></div>
+		</div>
+
+		<div class="grid">
+			<div class="field">
+				<label for="tag">Versión / etiqueta</label>
+				<input type="text" id="tag" name="tag" value="" placeholder="v1.0.0" required>
+				<div class="hint">Debe ser una versión nueva, por ejemplo <code>v1.4.1</code>.</div>
+			</div>
+			<div class="field">
+				<label for="name">Título de la release (opcional)</label>
+				<input type="text" id="name" name="name" value="" placeholder="OrderHub v1.6.4">
+			</div>
+		</div>
+
+		<div class="field">
+			<label for="notes">Notas de la release (opcional)</label>
+			<textarea id="notes" name="notes" rows="4" placeholder="Qué cambió en esta versión..."></textarea>
+		</div>
+
+		<div class="grid">
+			<div class="field">
+				<label for="zip">Archivo ZIP del plugin</label>
+				<input type="file" id="zip" name="zip" accept=".zip,application/zip" required>
+				<div class="hint">Debe contener la carpeta del plugin en su raíz (<code>orderhub/</code>, <code>searchhub/</code>, <code>peru-ubigeo-checkout/</code>…).</div>
+			</div>
+			<div class="field">
+				<label for="asset_name">Nombre del archivo en GitHub (opcional)</label>
+				<input type="text" id="asset_name" name="asset_name" value="searchhub-v1.5.0.zip" placeholder="orderhub.zip">
+				<div class="hint">OrderHub: <code>orderhub.zip</code>. SearchHub: <code>searchhub-v1.4.1.zip</code> o <code>searchhub.zip</code>. CheckoutHub: <code>checkouthub.zip</code>.</div>
+				<label class="check" style="margin-top:8px;"><input type="checkbox" name="replace_asset" value="1"> Reemplazar el ZIP si ya existe en la release</label>
+			</div>
+		</div>
+
+		<button class="btn" type="submit" name="action" value="publish">Crear release y subir ZIP</button>
+		<button class="btn btn-secondary" type="submit" name="action" value="check_token" formnovalidate>Comprobar token</button>
+		<button class="btn btn-secondary" type="submit" name="action" value="create_repo" formnovalidate>Crear repositorio</button>
+		<button class="btn btn-secondary" type="submit" name="action" value="save_token" formnovalidate>Guardar token</button>
+	</form>
+
+	<section class="card">
+		<h3 style="margin-top:0;color:var(--navy);">Tus repositorios</h3>
+		<form method="get">
+			<button class="btn btn-ghost" type="submit" name="mine" value="1">Ver mis repositorios</button>
+		</form>
+									<table class="rel">
+					<thead><tr><th>Repositorio</th><th>Visibilidad</th><th></th></tr></thead>
+					<tbody>
+													<tr>
+								<td><a href="https://github.com/mayquiperu/checkouthub" target="_blank" rel="noopener"><code>mayquiperu/checkouthub</code></a></td>
+								<td>público</td>
+								<td>
+									<a class="btn btn-ghost" href="

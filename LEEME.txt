@@ -1,0 +1,123 @@
+PUBLICADOR DE PLUGINS · GITHUB
+==============================
+
+Crea una release en GitHub y sube el ZIP de tu plugin, sin comandos.
+Funciona en Windows, macOS y Linux. No necesita XAMPP ni Apache.
+
+
+QUÉ NECESITAS
+-------------
+
+1. Un token de GitHub con permisos "repo" y "workflow".
+   Crea uno aquí:  https://github.com/settings/tokens/new
+2. Nada más. El PHP viene incluido en este paquete.
+
+
+CÓMO ARRANCAR
+-------------
+
+WINDOWS
+  Doble clic en  Publicador.bat
+  (se abre una ventana minimizada con el servidor y luego el navegador)
+
+  Si dice que falta PHP o que "php.exe" no pudo arrancar, instala el
+  Microsoft Visual C++ Redistributable x64 y repite:
+      https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+  Para usar otro puerto desde una consola:   Publicador.bat 9000
+
+
+MACOS
+  Doble clic en  Publicador.command
+
+  Si macOS lo bloquea ("no se puede abrir porque viene de internet"),
+  haz clic derecho -> Abrir, o ejecuta una vez desde Terminal:
+      xattr -d com.apple.quarantine Publicador.command
+
+  Para usar otro puerto:  ./Publicador.command 9000
+
+
+LINUX
+  Doble clic en  publicador   (o desde una terminal:  ./publicador)
+
+  Si no trae la carpeta php/, instala PHP del sistema:
+      sudo apt install php-cli
+
+  Para usar otro puerto:  ./publicador --port 9000
+
+
+OTRAS OPCIONES (las tres plataformas)
+-------------------------------------
+
+  ./publicador --status      ¿Está en marcha?
+  ./publicador --stop        Lo detiene
+  ./publicador --restart     Lo reinicia
+  ./publicador --help        Toda la ayuda
+
+
+PRIMERA VEZ
+-----------
+
+1. Se abre el navegador en  http://127.0.0.1:8123/
+2. Pega tu token de GitHub.
+3. Marca  "Guardar token en este PC"  y pulsa  "Guardar token".
+   Así no tendrás que escribirlo nunca más.
+4. Elige usuario y repositorio. Si el plugin aún no tiene repositorio,
+   pulsa  "Crear repositorio".
+5. Sube el ZIP y pulsa  "Crear release y subir ZIP".
+
+
+ACTUALIZAR UNA RELEASE QUE YA EXISTE
+------------------------------------
+
+1. En  "Release existente"  elige la versión que quieras actualizar.
+   Se rellenan solos: versión, título, nombre del ZIP y notas, y se
+   marca "Reemplazar" automáticamente.
+2. Elige el ZIP nuevo.
+3. Pulsa  "Subir ZIP a esta release".
+
+No se crea una release nueva: se reutiliza la elegida.
+
+
+DÓNDE GUEDA SUS DATOS
+---------------------
+
+  Windows:   %APPDATA%\github-publisher\config.json   (token)
+  macOS:     ~/.config/github-publisher/config.json
+  Linux:     ~/.config/github-publisher/config.json
+
+  El token se guarda con permisos 0600. No lo compartas ni lo subas
+  a ningún repositorio.
+
+  Este archivo de configuración es el mismo que usa la versión
+  instalada con XAMPP, así que puedes pasar de una a otra sin
+  volver a pegar el token.
+
+
+SOLUCIÓN DE PROBLEMAS
+---------------------
+
+"El puerto 8123 está ocupado"
+  Otro programa usa ese puerto. Arranca con otro:
+      Publicador.bat 9000        (Windows)
+      ./Publicador.command 9000  (macOS)
+      ./publicador --port 9000   (Linux)
+
+"401" al abrir la URL directamente
+  Es normal: la dirección lleva un token. Usa siempre la URL que
+  imprime el lanzador o la que abre el navegador solo.
+
+"No pude cargar las releases"
+  Falta el token o no tiene permisos "repo". Vuelve a pegarlo y
+  guardar.
+
+El navegador no se abre solo
+  Abre a mano:  http://127.0.0.1:8123/
+
+
+SEGURIDAD
+---------
+
+- Es una herramienta para usar en tu PC. No la subas a producción.
+- El servidor solo escucha en 127.0.0.1: no es accesible desde la red.
+- Puedes borrar el token guardado con el botón "Olvidar token guardado".

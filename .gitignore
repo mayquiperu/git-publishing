@@ -1,0 +1,15 @@
+# Artefactos de construcción.
+#
+# Los ZIP no van NUNCA al repositorio: se publican como "assets" de la
+# release, desde donde la gente los descarga. Subirlos aquí pesaría 74 MB
+# y duplicaría el binario en cada commit.
+dist/
+.php-cache/
+*.zip
+
+# Registros locales.
+*.log
+
+# Sistema.
+.DS_Store
+Thumbs.db
