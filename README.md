@@ -11,7 +11,7 @@
 
 ## Descarga
 
-**[⬇️ Descargar para tu sistema](https://github.com/mayquiperu/github-publisher/releases/latest)**
+**[⬇️ Descargar para tu sistema](https://github.com/mayquiperu/git-publishing/releases/latest)**
 
 | Archivo | Sistema |
 | --- | --- |
