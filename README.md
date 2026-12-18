@@ -1,8 +1,32 @@
-# Publicador local de plugins
+<p align="center">
+  <img src="img/gitpublising_sinfondo.png" alt="Git Publishing" width="170">
+</p>
 
-Mini herramienta para publicar un ZIP en una **GitHub Release** sin usar comandos.
+<h1 align="center">Git Publishing</h1>
 
-## Cómo abrirla
+<p align="center">
+  Mini herramienta para publicar un ZIP en una <b>GitHub Release</b> sin usar comandos.<br>
+  Funciona en <b>Windows</b>, <b>macOS</b> y <b>Linux</b>.
+</p>
+
+## Descarga
+
+**[⬇️ Descargar para tu sistema](https://github.com/mayquiperu/github-publisher/releases/latest)**
+
+| Archivo | Sistema |
+| --- | --- |
+| `publicador-windows-x64.zip` | Windows 10/11 (64 bits) |
+| `publicador-macos-aarch64.zip` | macOS Apple Silicon (M1 o posterior) |
+| `publicador-macos-x86_64.zip` | macOS Intel |
+| `publicador-linux-x64.zip` | Linux 64 bits |
+
+Descomprime y haz doble clic. **No necesita XAMPP, Apache ni instalar PHP**: cada paquete trae su propio PHP ya configurado. Las instrucciones completas van dentro, en `LEEME.txt`.
+
+> **Windows:** si `Publicador.bat` avisa de que PHP no pudo arrancar, falta el [Microsoft Visual C++ Redistributable x64](https://aka.ms/vs/17/release/vc_redist.x64.exe).
+>
+> **macOS:** si el sistema bloquea `Publicador.command`, clic derecho → **Abrir**.
+
+## Cómo abrirla desde el código
 
 ### Aplicación de Linux (sin XAMPP)
 
